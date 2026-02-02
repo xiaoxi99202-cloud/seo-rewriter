@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SEO内容重写专家</title>
+    <link rel="stylesheet" href="sidebar.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- 头部 -->
+        <header class="app-header">
+            <div class="logo-container">
+                <div class="logo-icon">
+                    <i class="fas fa-magic"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>SEO内容重写专家</h1>
+                    <p class="tagline">AI智能内容优化与重写</p>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button id="refreshBtn" class="icon-btn" title="刷新">
+                    <i class="fas fa-sync-alt"></i>
+                </button>
+                <button id="settingsBtn" class="icon-btn" title="设置">
+                    <i class="fas fa-cog"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- 主内容 -->
+        <main class="main-content">
+            <!-- 状态栏 -->
+            <div class="status-bar" id="statusBar">
+                <div class="status-item">
+                    <span class="status-label">当前页面:</span>
+                    <span class="status-value" id="currentPage">准备就绪</span>
+                </div>
+                <div class="status-item">
+                    <span class="status-label">状态:</span>
+                    <span class="status-badge" id="statusIndicator">
+                        <i class="fas fa-circle status-idle"></i> 就绪
+                    </span>
+                </div>
+            </div>
+
+            <!-- 快速操作 -->
+            <div class="quick-actions">
+                <button id="quickCaptureBtn" class="quick-action-btn primary">
+                    <i class="fas fa-camera"></i>
+                    <span>捕获页面</span>
+                </button>
+                <button id="getFullArticleBtn" class="quick-action-btn secondary">
+                    <i class="fas fa-expand-arrows-alt"></i>
+                    <span>完整文章</span>
+                </button>
+            </div>
+
+            <!-- 标签页 -->
+            <div class="tabs-container">
+                <div class="tabs">
+                    <button class="tab active" data-tab="content">
+                        <i class="fas fa-file-alt"></i> 内容
+                    </button>
+                    <button class="tab" data-tab="analysis">
+                        <i class="fas fa-search"></i> 分析
+                    </button>
+                    <button class="tab" data-tab="rewrite">
+                        <i class="fas fa-robot"></i> 重写
+                    </button>
+                    <button class="tab" data-tab="output">
+                        <i class="fas fa-code"></i> 输出
+                    </button>
+                </div>
+
+                <!-- 标签内容 -->
+                <div class="tab-content active" id="contentTab">
+                    <!-- 内容捕获部分 -->
+                    <section class="content-section">
+                        <div class="section-header">
+                            <h3><i class="fas fa-file-import"></i> 页面内容</h3>
+                            <button id="captureContentBtn" class="action-btn">
+                                <i class="fas fa-download"></i> 捕获内容
+                            </button>
+                        </div>
+                        
+                        <div class="content-preview-container">
+                            <div class="content-meta">
+                                <div class="meta-item">
+                                    <span class="meta-label">URL:</span>
+                                    <span class="meta-value" id="contentUrl">未捕获</span>
+                                </div>
+                                <div class="meta-item">
+                                    <span class="meta-label">平台:</span>
+                                    <span class="meta-value" id="contentPlatform">未知</span>
+                                </div>
+                                <div class="meta-item">
+                                    <span class="meta-label">字数:</span>
+                                    <span class="meta-value" id="contentWordCount">0</span>
+                                </div>
+                            </div>
+                            
+                            <div class="content-preview" id="contentPreview">
+                                <div class="preview-placeholder">
+                                    <i class="fas fa-file-alt"></i>
+                                    <p>尚未捕获内容</p>
+                                    <p class="placeholder-hint">点击"捕获内容"加载当前页面内容</p>
+                                </div>
+                            </div>
+                            
+                            <div class="content-stats">
+                                <span id="contentChars">字符: 0</span>
+                                <span id="contentStatus">状态: 未捕获</span>
+                            </div>
+                            
+                            <div class="progress-indicator" id="progressIndicator" style="display: none;">
+                                <div class="progress-bar" id="progressBar" style="width: 0%"></div>
+                            </div>
+                            
+                            <div class="content-actions">
+                                <button id="getFullArticleBtn2" class="btn-secondary small">
+                                    <i class="fas fa-expand-arrows-alt"></i> 获取完整文章
+                                </button>
+                                <button id="clearContentBtn" class="btn-secondary small">
+                                    <i class="fas fa-trash"></i> 清除
+                                </button>
+                                <button id="copyContentBtn" class="btn-secondary small">
+                                    <i class="fas fa-copy"></i> 复制文本
+                                </button>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <div class="tab-content" id="analysisTab">
+                    <!-- 关键词分析部分 -->
+                    <section class="analysis-section">
+                        <div class="section-header">
+                            <h3><i class="fas fa-chart-bar"></i> 关键词分析</h3>
+                            <button id="runAnalysisBtn" class="action-btn">
+                                <i class="fas fa-play"></i> 分析
+                            </button>
+                        </div>
+                        
+                        <div class="analysis-container">
+                            <div class="analysis-stats">
+                                <div class="stat-card">
+                                    <div class="stat-value" id="totalWords">0</div>
+                                    <div class="stat-label">总字数</div>
+                                </div>
+                                <div class="stat-card">
+                                    <div class="stat-value" id="keywordCount">0</div>
+                                    <div class="stat-label">关键词数</div>
+                                </div>
+                                <div class="stat-card">
+                                    <div class="stat-value" id="seoScore">0%</div>
+                                    <div class="stat-label">SEO评分</div>
+                                </div>
+                            </div>
+                            
+                            <div class="keywords-section">
+                                <h4>热门关键词</h4>
+                                <div class="keywords-grid" id="keywordsGrid">
+                                    <div class="no-data">运行分析以查看关键词</div>
+                                </div>
+                            </div>
+                            
+                            <div class="suggestions-section">
+                                <h4>建议优化关键词</h4>
+                                <div class="suggestions-list" id="suggestionsList">
+                                    <div class="no-data">暂无建议</div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <div class="tab-content" id="rewriteTab">
+                    <!-- 重写设置部分 -->
+                    <section class="rewrite-section">
+                        <div class="section-header">
+                            <h3><i class="fas fa-robot"></i> AI重写</h3>
+                            <div class="ai-status">
+                                <span class="status-dot"></span>
+                                <span>AI就绪</span>
+                            </div>
+                        </div>
+                        
+                        <div class="rewrite-form">
+                            <div class="form-group">
+                                <label for="targetKeywords">
+                                    <i class="fas fa-key"></i> 目标关键词
+                                </label>
+                                <input type="text" id="targetKeywords" 
+                                       placeholder="输入关键词（用逗号分隔）">
+                                <div class="form-hint">您想要优化的关键词</div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="writingTone">
+                                        <i class="fas fa-comment-alt"></i> 写作风格
+                                    </label>
+                                    <select id="writingTone">
+                                        <option value="professional">专业</option>
+                                        <option value="conversational">对话式</option>
+                                        <option value="persuasive">说服性</option>
+                                        <option value="authoritative">权威性</option>
+                                        <option value="friendly">友好</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="targetPlatform">
+                                        <i class="fas fa-tv"></i> 平台
+                                    </label>
+                                    <select id="targetPlatform">
+                                        <option value="wordpress">WordPress</option>
+                                        <option value="shopify">Shopify</option>
+                                        <option value="medium">Medium</option>
+                                        <option value="generic">通用</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>AI选项</label>
+                                <div class="checkbox-group">
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" id="antiDetection" checked>
+                                        <span class="checkmark"></span>
+                                        防检测模式
+                                    </label>
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" id="strictStructure" checked>
+                                        <span class="checkmark"></span>
+                                        严格H2/H3结构
+                                    </label>
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" id="includeMeta" checked>
+                                        <span class="checkmark"></span>
+                                        包含SEO元标签
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <button id="startRewriteBtn" class="btn-primary large">
+                                <i class="fas fa-magic"></i> 开始AI重写
+                            </button>
+                        </div>
+                    </section>
+                </div>
+
+                <div class="tab-content" id="outputTab">
+                    <!-- 输出部分 -->
+                    <section class="output-section">
+                        <div class="section-header">
+                            <h3><i class="fas fa-code"></i> 生成内容</h3>
+                            <div class="output-actions">
+                                <button id="copyAllBtn" class="action-btn">
+                                    <i class="fas fa-copy"></i> 复制全部
+                                </button>
+                                <button id="exportHtmlBtn" class="action-btn">
+                                    <i class="fas fa-download"></i> 导出
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="output-container">
+                            <!-- SEO元数据输出 -->
+                            <div class="output-meta" id="seoMetaOutput">
+                                <div class="meta-output">
+                                    <div class="meta-header">
+                                        <h4><i class="fas fa-heading"></i> SEO标题</h4>
+                                        <button class="copy-btn" data-target="seoTitle">
+                                            <i class="fas fa-copy"></i>
+                                        </button>
+                                    </div>
+                                    <div class="meta-content" id="seoTitle">尚未生成</div>
+                                </div>
+                                
+                                <div class="meta-output">
+                                    <div class="meta-header">
+                                        <h4><i class="fas fa-paragraph"></i> Meta描述</h4>
+                                        <button class="copy-btn" data-target="metaDescription">
+                                            <i class="fas fa-copy"></i>
+                                        </button>
+                                    </div>
+                                    <div class="meta-content" id="metaDescription">尚未生成</div>
+                                </div>
+                            </div>
+                            
+                            <!-- 内容输出 -->
+                            <div class="content-output">
+                                <div class="content-header">
+                                    <h4><i class="fas fa-file-code"></i> 重写内容</h4>
+                                    <div class="content-stats">
+                                        <span id="outputWords">0 字</span>
+                                        <span id="outputChars">0 字符</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="content-preview-output" id="contentOutput">
+                                    <div class="output-placeholder">
+                                        <i class="fas fa-code"></i>
+                                        <p>AI生成的内容将显示在这里</p>
+                                        <p class="placeholder-hint">完成重写过程以查看结果</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="content-footer">
+                                    <div class="structure-info">
+                                        <i class="fas fa-sitemap"></i>
+                                        <span>严格的H2/H3结构</span>
+                                    </div>
+                                    <button id="copyContentOutputBtn" class="btn-secondary">
+                                        <i class="fas fa-copy"></i> 复制HTML
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </main>
+
+        <!-- 页脚 -->
+        <footer class="app-footer">
+            <div class="footer-info">
+                <span class="version">v2.0.2</span>
+                <span class="api-status" id="apiStatus">
+                    <i class="fas fa-circle status-offline"></i> API: 未配置
+                </span>
+            </div>
+            <div class="footer-actions">
+                <button id="helpBtn" class="footer-btn">
+                    <i class="fas fa-question-circle"></i> 帮助
+                </button>
+                <button id="feedbackBtn" class="footer-btn">
+                    <i class="fas fa-comment-alt"></i> 反馈
+                </button>
+            </div>
+        </footer>
+
+        <!-- 加载遮罩 -->
+        <div class="loading-overlay" id="loadingOverlay">
+            <div class="loading-content">
+                <div class="loading-spinner"></div>
+                <div class="loading-text" id="loadingText">处理中...</div>
+                <div class="loading-details" id="loadingDetails"></div>
+                <div class="progress-wrapper" id="progressWrapper" style="display: none;">
+                    <div class="progress-bar-full" id="progressBarFull">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                    <div class="progress-text" id="progressText">0%</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 通知容器 -->
+        <div id="notificationsContainer"></div>
+
+        <!-- 设置模态框 -->
+        <div class="modal-overlay" id="settingsModal">
+            <div class="modal">
+                <div class="modal-header">
+                    <h3><i class="fas fa-cog"></i> 设置</h3>
+                    <button class="modal-close" id="closeSettingsBtn">&times;</button>
+                </div>
+                <div class="modal-content">
+                    <div class="settings-section">
+                        <h4>API配置</h4>
+                        <div class="form-group">
+                            <label for="apiKeyInput">API密钥</label>
+                            <div class="input-with-action">
+                                <input type="password" id="apiKeyInput" 
+                                       placeholder="输入您的DashScope API密钥">
+                                <button id="toggleApiKeyBtn" class="icon-btn small">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                            <div class="form-hint">
+                                从 <a href="https://dashscope.aliyuncs.com" target="_blank">DashScope控制台</a> 获取API密钥
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="apiModel">AI模型</label>
+                            <select id="apiModel">
+                                <option value="qwen-max">Qwen Max (推荐)</option>
+                                <option value="qwen-plus">Qwen Plus</option>
+                                <option value="qwen-turbo">Qwen Turbo</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="settings-section">
+                        <h4>偏好设置</h4>
+                        <div class="checkbox-group vertical">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="autoCapturePref" checked>
+                                <span class="checkmark"></span>
+                                页面加载时自动捕获内容
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="autoAnalyzePref">
+                                <span class="checkmark"></span>
+                                捕获后自动分析
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="showNotificationsPref" checked>
+                                <span class="checkmark"></span>
+                                显示通知
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="strictModePref" checked>
+                                <span class="checkmark"></span>
+                                严格HTML结构模式
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="settings-section">
+                        <h4>默认设置</h4>
+                        <div class="form-group">
+                            <label for="defaultTonePref">默认写作风格</label>
+                            <select id="defaultTonePref">
+                                <option value="professional">专业</option>
+                                <option value="conversational">对话式</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="defaultPlatformPref">默认平台</label>
+                            <select id="defaultPlatformPref">
+                                <option value="wordpress">WordPress</option>
+                                <option value="shopify">Shopify</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button id="testApiBtn" class="btn-secondary">测试API</button>
+                    <button id="saveSettingsBtn" class="btn-primary">保存设置</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 帮助模态框 -->
+        <div class="modal-overlay" id="helpModal">
+            <div class="modal">
+                <div class="modal-header">
+                    <h3><i class="fas fa-question-circle"></i> 帮助与指南</h3>
+                    <button class="modal-close" id="closeHelpBtn">&times;</button>
+                </div>
+                <div class="modal-content">
+                    <div class="help-section">
+                        <h4>如何使用</h4>
+                        <ol class="help-steps">
+                            <li>
+                                <strong>捕获内容:</strong> 导航到任何文章页面，点击"捕获内容"加载页面内容。
+                            </li>
+                            <li>
+                                <strong>获取完整文章:</strong> 如果内容不完整，点击"获取完整文章"按钮获取全部内容。
+                            </li>
+                            <li>
+                                <strong>分析关键词:</strong> 点击"分析"查看关键词和SEO机会。
+                            </li>
+                            <li>
+                                <strong>设置目标关键词:</strong> 在重写标签页输入您想要优化的关键词。
+                            </li>
+                            <li>
+                                <strong>AI重写:</strong> 点击"开始AI重写"生成SEO优化的内容。
+                            </li>
+                            <li>
+                                <strong>复制使用:</strong> 复制生成的内容到您的网站编辑器。
+                            </li>
+                        </ol>
+                    </div>
+                    
+                    <div class="help-section">
+                        <h4>功能特点</h4>
+                        <ul class="features-list">
+                            <li><i class="fas fa-check-circle"></i> <strong>完整文章提取:</strong> 自动滚动获取完整内容</li>
+                            <li><i class="fas fa-check-circle"></i> <strong>防检测技术:</strong> 绕过AI内容检测器</li>
+                            <li><i class="fas fa-check-circle"></i> <strong>严格结构:</strong> 规范的H1、H2、H3层级</li>
+                            <li><i class="fas fa-check-circle"></i> <strong>SEO优化:</strong> 包含元标题和描述</li>
+                            <li><i class="fas fa-check-circle"></i> <strong>多平台支持:</strong> 支持WordPress、Shopify等</li>
+                            <li><i class="fas fa-check-circle"></i> <strong>关键词分析:</strong> 识别排名机会</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="help-section">
+                        <h4>使用技巧</h4>
+                        <div class="tips">
+                            <div class="tip">
+                                <i class="fas fa-lightbulb"></i>
+                                <p>对于长文章，使用"获取完整文章"功能确保获取全部内容。</p>
+                            </div>
+                            <div class="tip">
+                                <i class="fas fa-lightbulb"></i>
+                                <p>使用具体的长尾关键词可以获得更好的优化效果。</p>
+                            </div>
+                            <div class="tip">
+                                <i class="fas fa-lightbulb"></i>
+                                <p>重写后稍作编辑可以增加个人风格。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="sidebar.js"></script>
+</body>
+</html>
